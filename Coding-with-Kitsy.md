@@ -1,5 +1,5 @@
 # What's Kitsy?
-Kitsy is a scripting toolkit @mildmojo created to improve bitsy hacking in a couple ways:
+Kitsy is a scripting toolkit [@mildmojo](https://github.com/mildmojo) created to improve bitsy hacking in a couple ways:
 1. Allows hacks to cooperate instead of rudely hijacking and overwriting each other
 1. Provides a semantic helper API for common hack techniques
 
