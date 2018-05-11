@@ -3,7 +3,7 @@
 1. run `npm install`
 1. write your hack in `./src/`
 1. add your hack to the list in `build.js`
-1. run `npm build`
+1. run `npm run build`
 1. your hack should now be in `./dist/`!
 
 # build system notes
