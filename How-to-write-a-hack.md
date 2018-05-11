@@ -1,6 +1,6 @@
 # basics
 1. clone the repo
-1. run `npm install`
+1. run `npm install` ([link for if you don't have node/npm](https://nodejs.org/en/))
 1. write your hack in `./src/`
 1. add your hack to the list in `build.js`
 1. run `npm run build`
