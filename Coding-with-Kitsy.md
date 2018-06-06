@@ -13,9 +13,15 @@ Importantly, using a global allows multiple copies of the Kitsy script to be inc
 ## setup
 To get access to Kitsy's helpers in a hack, include the following at the top of your file:
 ```js
-import {before, after, inject} from "./kitsy-scripting-toolkit.js"; 
+import {
+    before,
+    after,
+    inject,
+    addDialogTag,
+    addDeferredDialogTag
+} from "./kitsy-scripting-toolkit.js"; 
 ```
-(note that you don't have to import all three helpers; you can pick and choose which ones you need)
+(note that you don't have to import every helper; you can pick and choose which ones you need)
 
 
 ## helpers
@@ -82,6 +88,8 @@ operators, or expose internal variables globally.
 - `tagName` (string): name of the tag in the bitsy source you want to trigger the function
 - `dialogFn` (function): function to trigger when your tag is reached.
 
+Use this function to add a new dialog tag to bitsy that triggers a custom function.
+
 `dialogFn` expects three arguments:
 - `environment`: provides access to `SetVariable`/`GetVariable` (among other things, see `Environment` in the bitsy source for more info)
 - `parameters`: array containing parameters as string in first element (i.e. `parameters[0]`)
@@ -98,6 +106,8 @@ addDialogTag('alert', function(environment, parameters, onReturn){
 ### `addDeferredDialogTag(tagName, dialogFn)`
 - `tagName` (string): name of the tag in the bitsy source you want to trigger the function
 - `dialogFn` (function): function to trigger after dialog including your tag is closed.
+
+Use this function to add a new dialog tag to bitsy that triggers a custom function after a dialog is closed.
 
 This function works almost identically to `addDialogTag` above, with two key differences:
 1. `dialogFn` isn't called immediately when the tag is shown; it is called after the dialog is closed
