@@ -78,7 +78,32 @@ Use this function to perform surgery on the Bitsy code. It's a search-and-insert
 Best used to install new dialog functions, new
 operators, or expose internal variables globally.
 
-Use sparingly. 
+### `addDialogTag(tagName, dialogFn)`
+- `tagName` (string): name of the tag in the bitsy source you want to trigger the function
+- `dialogFn` (function): function to trigger when your tag is reached.
+
+`dialogFn` expects three arguments:
+- `environment`: provides access to `SetVariable`/`GetVariable` (among other things, see `Environment` in the bitsy source for more info)
+- `parameters`: array containing parameters as string in first element (i.e. `parameters[0]`)
+- `onReturn`: function to call with return value (just call `onReturn(null);` at the end of your function if your tag doesn't interact with the logic system)
+
+e.g. to show an alert triggered by a custom tag `{alert "some text"}` in the bitsy source, you could write
+```js
+addDialogTag('alert', function(environment, parameters, onReturn){
+    alert(parameters[0]);
+    onReturn(null);
+});
+```
+
+### `addDeferredDialogTag(tagName, dialogFn)`
+- `tagName` (string): name of the tag in the bitsy source you want to trigger the function
+- `dialogFn` (function): function to trigger after dialog including your tag is closed.
+
+This function works almost identically to `addDialogTag` above, with two key differences:
+1. `dialogFn` isn't called immediately when the tag is shown; it is called after the dialog is closed
+2. `dialogFn` doesn't take a third `onReturn` argument
+
+i.e. `addDeferredDialogTag` works like `exit`, and `addDialogTag` works like `exitNow`.
 
 ## Asynchronous Code
 Kitsy allows for `before` and `after` functions to run asynchronously.
