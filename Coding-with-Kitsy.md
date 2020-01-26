@@ -74,15 +74,24 @@ after("onExitDialog", function() {
 You might use this to clean up game state or play a sound on certain game
 events or send gameplay stats to an analytics provider.
 
-### `inject(searchString, codeFragment1[, ...codefragmentN])`
-- `searchString` (string): A snippet of source code you want to find inside a script tag.
-Your code fragments will be inserted IMMEDIATELY after the end of this string, if found.
-- `codeFragment` (string): JavaScript code to inject.
-You can provide as many code fragment parameters as you want, they'll all be strung together before they're injected.
+### `inject(searchRegex, replaceString)`
+- `searchRegex` (regular expression): A snippet of source code you want to find inside a script tag.
+- `replaceString` (string): JavaScript code to replace the search results with.
+If you want to inject code around the search results instead of replacing them, you can use capturing groups and reference them in your string.
 
-Use this function to perform surgery on the Bitsy code. It's a search-and-insert.
-Best used to install new dialog functions, new
-operators, or expose internal variables globally.
+Examples:
+```js
+// plain replace
+inject(/mapsize = 16/, 'mapsize = 8');
+
+// inject after
+// note that the entire regex body is wrapped in ()
+// this makes it a capturing group, referenced by the $1 in the replace string
+inject(/(names.sprite.set\( name, id \);)/, '$1 console.dir(names)');
+```
+
+Use this function to perform surgery on the Bitsy code. It's a search-and-replace.
+Best used to hook into portions of Bitsy which aren't exposed publicly. In general, `before` and `after` are preferable, but this is often necessary, as many Bitsy features use local variables and functions which aren't normally visible to other scripts.
 
 ### `addDialogTag(tagName, dialogFn)`
 - `tagName` (string): name of the tag in the bitsy source you want to trigger the function
@@ -114,6 +123,10 @@ This function works almost identically to `addDialogTag` above, with two key dif
 2. `dialogFn` doesn't take a third `onReturn` argument
 
 i.e. `addDeferredDialogTag` works like `exit`, and `addDialogTag` works like `exitNow`.
+
+### `addDualDialogTag(tagName, dialogFn)`
+
+This is a helper which combines `addDialogTag` and `addDeferredDialogTag`; e.g. exit-from-dialog uses `addDualDialogTag('exit', ...)` to expose both `exit` and `exitNow`.
 
 ## Asynchronous Code
 Kitsy allows for `before` and `after` functions to run asynchronously.
